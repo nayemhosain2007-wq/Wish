@@ -217,16 +217,16 @@
 
     const MEDIA = {
       gifs: [
-        { candidates: ["gif1.gif", "gif1.jpg"], fallback: "🐱💕🐱", label: "gif1.gif" },
-        { candidates: ["gif2.jpg", "gif2.gif"], fallback: "🐻‍❄️💗🧸", label: "gif2.jpg" },
-        { candidates: ["gif1.gif", "gif1.jpg"], fallback: "💌✨🧸", label: "gif1.gif" },
-        { candidates: ["gif2.jpg", "gif2.gif"], fallback: "👑🌸💖", label: "gif2.jpg" }
+        { candidates: ["gif1.jpg.gif", "gif1.gif"], fallback: "🐱💕🐱", label: "gif1.jpg.gif" },
+        { candidates: ["gif2.jpg.jpg", "gif2.jpg"], fallback: "🐻‍❄️💗🧸", label: "gif2.jpg.jpg" },
+        { candidates: ["gif1.jpg.gif", "gif1.gif"], fallback: "💌✨🧸", label: "gif1.jpg.gif" },
+        { candidates: ["gif2.jpg.jpg", "gif2.jpg"], fallback: "👑🌸💖", label: "gif2.jpg.jpg" }
       ],
       photos: [
-        { candidates: ["photo1.jpg", "photo1.png"], cap: "Memory #1", fallback: "🌷" },
-        { candidates: ["photo2.jpg", "photo2.png"], cap: "Memory #2", fallback: "🌙" },
-        { candidates: ["photo3.jpg", "photo3.png"], cap: "Memory #3", fallback: "🫶" },
-        { candidates: ["photo4.jpg", "photo4.png"], cap: "Memory #4", fallback: "🎆" }
+        { candidates: ["photo1.jpg.jpg", "photo1.jpg"], cap: "Memory #1", fallback: "🌷" },
+        { candidates: ["photo2.jpg.jpg", "photo2.jpg"], cap: "Memory #2", fallback: "🌙" },
+        { candidates: ["photo3.jpg.jpg", "photo3.jpg"], cap: "Memory #3", fallback: "🫶" },
+        { candidates: ["photo4.jpg.jpg", "photo4.jpg"], cap: "Memory #4", fallback: "🎆" }
       ]
     };
 
@@ -261,7 +261,7 @@
       const photo = document.createElement("div");
       photo.className = "polaroid-photo";
       loadWithFallback(photo, p.candidates, () => {
-        photo.innerHTML = `<div class="fallback-box"><span class="fallback-emoji">${p.fallback}</span><span class="fallback-note">photo${i + 1}.jpg</span></div>`;
+        photo.innerHTML = `<div class="fallback-box"><span class="fallback-emoji">${p.fallback}</span><span class="fallback-note">photo${i + 1}.jpg.jpg</span></div>`;
       });
       const cap = document.createElement("div");
       cap.className = "polaroid-cap";
