@@ -44,10 +44,15 @@
     .gif-frame {
       width: 190px; height: 165px; margin: 0 auto 16px; border-radius: 22px;
       background: linear-gradient(145deg, #ffeef4, #fff6ea);
-      border: 2px solid #ffc2d6; display: flex; align-items: center; justify-content: center;
+      border: 2px solid #ffc2d6; display: flex; flex-direction: column; align-items: center; justify-content: center;
       box-shadow: 0 10px 24px rgba(244, 114, 166, 0.16); overflow: hidden;
     }
     .gif-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fallback-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; }
+    .fallback-emoji { font-size: 2.8rem; animation: bounceBear 1.7s ease-in-out infinite; }
+    .fallback-note { font-size: 0.68rem; color: #b84a78; }
+    @keyframes bounceBear { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
     .script-heading { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: #d63d7a; line-height: 1.15; margin-bottom: 8px; }
     .question-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.85rem; color: #b83268; margin: 6px 0 14px; }
     .input-pass {
@@ -81,7 +86,7 @@
     .polaroid:nth-child(even) { transform: rotate(1.5deg); }
     .polaroid-photo {
       width: 100%; aspect-ratio: 3 / 4; border-radius: 6px; background: linear-gradient(135deg, #ffd1e3, #ffe9d6);
-      display: flex; align-items: center; justify-content: center; font-size: 2rem; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.9rem; overflow: hidden;
     }
     .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .polaroid-cap { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.95rem; color: #7c3252; margin-top: 6px; }
@@ -208,42 +213,56 @@
 
   <script>
     const SECRET_PASS = "2027";
+    const CACHE_BUST = "?v=" + Date.now();
 
     const MEDIA = {
       gifs: [
-        { src: "4ddad07a-f532-46b9-9da1-7bc7794eb537.gif", fallback: "🐱💕🐱" },
-        { src: "0bed2485-e3d6-4501-b4e6-621fca271515.gif", fallback: "🐻‍❄️💗🧸" },
-        { src: "4ddad07a-f532-46b9-9da1-7bc7794eb537.gif", fallback: "💌✨🧸" },
-        { src: "0bed2485-e3d6-4501-b4e6-621fca271515.gif", fallback: "👑🌸💖" }
+        { candidates: ["gif1.gif", "gif1.jpg"], fallback: "🐱💕🐱", label: "gif1.gif" },
+        { candidates: ["gif2.jpg", "gif2.gif"], fallback: "🐻‍❄️💗🧸", label: "gif2.jpg" },
+        { candidates: ["gif1.gif", "gif1.jpg"], fallback: "💌✨🧸", label: "gif1.gif" },
+        { candidates: ["gif2.jpg", "gif2.gif"], fallback: "👑🌸💖", label: "gif2.jpg" }
       ],
       photos: [
-        { src: "1b9570ce-50d2-4572-803b-b455f1b3d8ff.jpg", cap: "Memory #1", fallback: "🌷" },
-        { src: "c1c68244-de84-47c4-99bd-62e1d69b25e3.jpg", cap: "Memory #2", fallback: "🌙" },
-        { src: "163046d6-934b-471e-b233-438f6f652a02.jpg", cap: "Memory #3", fallback: "🫶" },
-        { src: "6e5c9222-93b4-4b10-bdac-56e3769339a8.jpg", cap: "Memory #4", fallback: "🎆" }
+        { candidates: ["photo1.jpg", "photo1.png"], cap: "Memory #1", fallback: "🌷" },
+        { candidates: ["photo2.jpg", "photo2.png"], cap: "Memory #2", fallback: "🌙" },
+        { candidates: ["photo3.jpg", "photo3.png"], cap: "Memory #3", fallback: "🫶" },
+        { candidates: ["photo4.jpg", "photo4.png"], cap: "Memory #4", fallback: "🎆" }
       ]
     };
 
+    function loadWithFallback(container, candidates, onFail) {
+      let idx = 0;
+      const img = document.createElement("img");
+      img.alt = "Memory media";
+      function tryNext() {
+        if (idx >= candidates.length) {
+          onFail();
+          return;
+        }
+        img.src = candidates[idx++] + CACHE_BUST;
+      }
+      img.onerror = tryNext;
+      container.innerHTML = "";
+      container.appendChild(img);
+      tryNext();
+    }
+
     MEDIA.gifs.forEach((g, i) => {
       const box = document.getElementById(`gif-${i + 1}`);
-      const img = document.createElement("img");
-      img.src = g.src;
-      img.alt = "Cute GIF";
-      img.onerror = () => { box.innerHTML = `<span style="font-size:3rem;">${g.fallback}</span>`; };
-      box.appendChild(img);
+      loadWithFallback(box, g.candidates, () => {
+        box.innerHTML = `<div class="fallback-box"><span class="fallback-emoji">${g.fallback}</span><span class="fallback-note">Upload ${g.label}</span></div>`;
+      });
     });
 
     const memGrid = document.getElementById("memoriesGrid");
-    MEDIA.photos.forEach(p => {
+    MEDIA.photos.forEach((p, i) => {
       const card = document.createElement("div");
       card.className = "polaroid";
       const photo = document.createElement("div");
       photo.className = "polaroid-photo";
-      const img = document.createElement("img");
-      img.src = p.src;
-      img.alt = p.cap;
-      img.onerror = () => { photo.textContent = p.fallback; };
-      photo.appendChild(img);
+      loadWithFallback(photo, p.candidates, () => {
+        photo.innerHTML = `<div class="fallback-box"><span class="fallback-emoji">${p.fallback}</span><span class="fallback-note">photo${i + 1}.jpg</span></div>`;
+      });
       const cap = document.createElement("div");
       cap.className = "polaroid-cap";
       cap.textContent = p.cap;
