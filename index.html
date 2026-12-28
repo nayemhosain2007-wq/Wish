@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Princess Ridaaaaa • 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffdbe6 0%, #f7c5d5 48%, #ffe9d6 100%);
+      color: #4a2335;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px 44px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    .petal {
+      position: absolute; top: -30px; font-size: 18px; opacity: 0.85;
+      animation: fallPetal linear infinite;
+    }
+    @keyframes fallPetal {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(112vh) translateX(48px) rotate(320deg); opacity: 0; }
+    }
+    .stage { display: none; position: relative; z-index: 2; width: 100%; max-width: 470px; animation: popCard 0.45s cubic-bezier(0.2, 0.85, 0.25, 1); }
+    .stage.active { display: block; }
+    .card {
+      background: rgba(255, 250, 252, 0.95);
+      border: 2px solid rgba(255, 143, 177, 0.45);
+      border-radius: 28px; padding: 28px 22px;
+      box-shadow: 0 22px 55px rgba(133, 46, 82, 0.18);
+      text-align: center; backdrop-filter: blur(10px);
+    }
+    .gif-frame {
+      width: 190px; height: 165px; margin: 0 auto 16px; border-radius: 22px;
+      background: linear-gradient(145deg, #ffeef4, #fff6ea);
+      border: 2px solid #ffc2d6; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(244, 114, 166, 0.16); overflow: hidden;
+    }
+    .gif-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .script-heading { font-family: 'Great Vibes', cursive; font-size: 2.6rem; color: #d63d7a; line-height: 1.15; margin-bottom: 8px; }
+    .question-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.85rem; color: #b83268; margin: 6px 0 14px; }
+    .input-pass {
+      width: 100%; padding: 13px 16px; border-radius: 16px; border: 1.5px solid #f3a8c4;
+      background: #fff; font-family: 'Poppins', sans-serif; font-size: 0.98rem; text-align: center; color: #5c243b; outline: none; margin-bottom: 12px;
+    }
+    .btn {
+      width: 100%; padding: 13px 20px; border: none; border-radius: 999px;
+      background: linear-gradient(135deg, #f25c95, #ff8fb3); color: #fff;
+      font-family: 'Poppins', sans-serif; font-size: 0.96rem; font-weight: 600; cursor: pointer;
+      box-shadow: 0 10px 24px rgba(242, 92, 149, 0.32); transition: transform 0.2s ease; margin-top: 10px;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .choice-row { display: flex; gap: 12px; justify-content: center; align-items: center; margin-top: 8px; min-height: 54px; }
+    .btn-yes { background: linear-gradient(135deg, #ff5491, #ff8db3); color: #fff; border: none; padding: 12px 28px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+    .btn-no { background: #e5e7eb; color: #4b5563; border: none; padding: 12px 24px; border-radius: 999px; font-weight: 600; cursor: pointer; transition: transform 0.2s ease; }
+    .status-msg { margin-top: 12px; min-height: 24px; font-size: 0.92rem; font-weight: 600; color: #c93470; }
+    .envelope-box { background: linear-gradient(160deg, #fff2f7, #fff8ee); border: 1.5px solid #f5b3cb; border-radius: 22px; padding: 22px 18px; text-align: left; margin-top: 12px; }
+    .first-moment {
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.38rem; line-height: 1.45;
+      background: linear-gradient(90deg, #d62872, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-align: center; margin-bottom: 14px;
+    }
+    .wish-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.16rem; line-height: 1.82; color: #4d1f35; }
+    .wish-italic p { margin-bottom: 10px; }
+    .grad-1 { color: #c92a6d; font-weight: 700; }
+    .grad-2 { color: #7c3aed; font-weight: 700; }
+    .grad-3 { color: #db2777; font-weight: 700; }
+    .memories-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 14px 0 18px; }
+    .polaroid { background: #fff; padding: 8px 8px 18px; border-radius: 10px; box-shadow: 0 8px 20px rgba(120, 35, 70, 0.14); transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid-photo {
+      width: 100%; aspect-ratio: 3 / 4; border-radius: 6px; background: linear-gradient(135deg, #ffd1e3, #ffe9d6);
+      display: flex; align-items: center; justify-content: center; font-size: 2rem; overflow: hidden;
+    }
+    .polaroid-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .polaroid-cap { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.95rem; color: #7c3252; margin-top: 6px; }
+    .acrostic-wrap {
+      margin-top: 14px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.85);
+      border: 1px dashed #f08cb3; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.14rem; line-height: 1.65;
+    }
+    .acro-line { opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.35s ease; }
+    .acro-line.show { opacity: 1; transform: translateY(0); }
+    .petal-letter { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.24rem; line-height: 1.9; color: #5b1838; text-align: center; }
+    .petal-drop-line { opacity: 0; transform: translateY(-18px); transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.2, 0.85, 0.25, 1); margin-bottom: 8px; }
+    .petal-drop-line.drop { opacity: 1; transform: translateY(0); }
+    .owner-badge {
+      margin-top: 14px; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #ffe3ee, #fff0d6);
+      border: 1.5px solid #f495ba; color: #a61d5b; font-weight: 700; font-size: 1rem;
+    }
+    .shayari-box { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; line-height: 1.95; color: #6b1d45; text-align: center; padding: 12px 6px; }
+    @keyframes popCard { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals"></div>
+
+  <section class="stage active" id="stage-pass">
+    <div class="card">
+      <div class="gif-frame" id="gif-1"></div>
+      <h1 class="script-heading">For My Princess</h1>
+      <p style="font-size:0.88rem; color:#8b4a66; margin-bottom:12px;">Enter secret password to unlock (hint: 2027)</p>
+      <input type="password" class="input-pass" id="passInput" placeholder="Password..." />
+      <button class="btn" onclick="checkPass()">🔓 Unlock Surprise</button>
+      <div class="status-msg" id="passMsg"></div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-love">
+    <div class="card">
+      <div class="gif-frame" id="gif-2"></div>
+      <div class="question-italic">Do You Love Me?</div>
+      <div class="choice-row">
+        <button class="btn-yes" onclick="sayYes()">Yes 💕</button>
+        <button class="btn-no" id="noBtn" onclick="sayNo()">No</button>
+      </div>
+      <div class="status-msg" id="loveMsg"></div>
+      <button class="btn" id="toWishBtn" style="display:none;" onclick="goStage('stage-wish-gate')">💌 Continue</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-wish-gate">
+    <div class="card">
+      <div class="gif-frame" id="gif-3"></div>
+      <h2 class="script-heading">Secret Envelope</h2>
+      <button class="btn" onclick="goStage('stage-wish')">✨ New Year Wish For My Ridaaaa</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-wish">
+    <div class="card">
+      <div class="envelope-box">
+        <div class="first-moment">i wanna Start the<br />First moment<br />Of this year of Youuuu!🤍 My Cutieeeee</div>
+        <div class="wish-italic">
+          <p><span class="grad-1">Happy New Year 2027, meri jaan Ridaaaaa!</span> Naya saal aaya hai, par meri sabse badi dua, meri sabse pyari khushi aur meri har subah ka noor sirf <span class="grad-2">aap</span> hain.</p>
+          <p>Pichla saal isliye khaas tha kyunki usmein <span class="grad-3">aap</span> thi, aur aane wala 2027 meri zindagi ka sabse haseen safar banega kyunki main usay sirf aapke saath, aapki muskurahat aur aapke pyaar ke saath jeena chahta hoon.</p>
+          <p>Chahe waqt badle ya saal badle, <span class="grad-1">mera dil hamesha sirf aapke liye dhadkega.</span></p>
+        </div>
+      </div>
+      <button class="btn" onclick="goStage('stage-memories')">📸 Our Memories</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-memories">
+    <div class="card">
+      <h2 class="script-heading">Our Memories</h2>
+      <p style="font-size:0.86rem; color:#8b4a66;">Aapki yaadein meri sabse pyari dolat ✨</p>
+      <div class="memories-grid" id="memoriesGrid"></div>
+      <button class="btn" onclick="openLoveNote()">💖 Love Note For You</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-note">
+    <div class="card">
+      <h2 class="script-heading">Love Note For You</h2>
+      <div class="envelope-box">
+        <div class="wish-italic">
+          <p>My dearest Ridaaaaa, from the moment you walked into my life, every ordinary day turned into a soft, golden memory. You are my calm in every storm, my favorite prayer, and the sweetest home my heart has ever known.</p>
+          <p>As 2027 begins, I promise to hold your hand a little tighter, cherish your smile a little deeper, and love you more with every passing heartbeat.</p>
+        </div>
+        <div class="acrostic-wrap" id="acrosticWrap"></div>
+      </div>
+      <button class="btn" onclick="openGift()">🎁 New Year Gift For My Pazi Bedi</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-gift">
+    <div class="card">
+      <h2 class="script-heading">New Year Gift For My Pazi Bedi</h2>
+      <div class="envelope-box">
+        <div class="petal-letter" id="petalLetter">
+          <div class="petal-drop-line">Ummahhhhhh Meri Jannnn Ki Forehead mein 😘</div>
+          <div class="petal-drop-line">ummmahhhh Meri Jannnnnn KI Gol matol Gal mein Ek edhar aur ek Odhar 😘</div>
+          <div class="petal-drop-line">Ummahhhhhh meri Rasmalai ki Pyriii si Neck mein 😘</div>
+          <div class="petal-drop-line">ummmahhhh meri Jannnn ki Mithi mithi Hont mein 💋</div>
+          <div class="petal-drop-line" style="font-weight:700; color:#c92a6d;">I love you meri Bbauuuuuuu ❤️</div>
+          <div class="petal-drop-line"><div class="owner-badge">You are Only Mine Ridaaaa — Sirf aur Sirf Nayem ka, Owner Of Nayem Heart 👑🫀</div></div>
+        </div>
+      </div>
+      <button class="btn" onclick="goStage('stage-shayari')">🌹 Shiry For My Queen</button>
+    </div>
+  </section>
+
+  <section class="stage" id="stage-shayari">
+    <div class="card">
+      <div class="gif-frame" id="gif-4"></div>
+      <h2 class="script-heading">Shiry For My Queen</h2>
+      <div class="envelope-box">
+        <div class="shayari-box">
+          Mat muskurao itna ki phoolon ko khabar lag jaaye,<br />
+          Hum kare aapki tareef aur aapko nazar lag jaaye!!<br /><br />
+          Khuda kare bahut lambi ho aapki zindagi,<br />
+          Aur us par bhi humaari umar lag jaaye..!! 🤗😊
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const SECRET_PASS = "2027";
+
+    const MEDIA = {
+      gifs: [
+        { src: "4ddad07a-f532-46b9-9da1-7bc7794eb537.gif", fallback: "🐱💕🐱" },
+        { src: "0bed2485-e3d6-4501-b4e6-621fca271515.gif", fallback: "🐻‍❄️💗🧸" },
+        { src: "4ddad07a-f532-46b9-9da1-7bc7794eb537.gif", fallback: "💌✨🧸" },
+        { src: "0bed2485-e3d6-4501-b4e6-621fca271515.gif", fallback: "👑🌸💖" }
+      ],
+      photos: [
+        { src: "1b9570ce-50d2-4572-803b-b455f1b3d8ff.jpg", cap: "Memory #1", fallback: "🌷" },
+        { src: "c1c68244-de84-47c4-99bd-62e1d69b25e3.jpg", cap: "Memory #2", fallback: "🌙" },
+        { src: "163046d6-934b-471e-b233-438f6f652a02.jpg", cap: "Memory #3", fallback: "🫶" },
+        { src: "6e5c9222-93b4-4b10-bdac-56e3769339a8.jpg", cap: "Memory #4", fallback: "🎆" }
+      ]
+    };
+
+    MEDIA.gifs.forEach((g, i) => {
+      const box = document.getElementById(`gif-${i + 1}`);
+      const img = document.createElement("img");
+      img.src = g.src;
+      img.alt = "Cute GIF";
+      img.onerror = () => { box.innerHTML = `<span style="font-size:3rem;">${g.fallback}</span>`; };
+      box.appendChild(img);
+    });
+
+    const memGrid = document.getElementById("memoriesGrid");
+    MEDIA.photos.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      const photo = document.createElement("div");
+      photo.className = "polaroid-photo";
+      const img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.cap;
+      img.onerror = () => { photo.textContent = p.fallback; };
+      photo.appendChild(img);
+      const cap = document.createElement("div");
+      cap.className = "polaroid-cap";
+      cap.textContent = p.cap;
+      card.append(photo, cap);
+      memGrid.appendChild(card);
+    });
+
+    const petalsEl = document.getElementById("petals");
+    const petalIcons = ["🌸", "🌷", "🤍", "✨"];
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.textContent = petalIcons[i % petalIcons.length];
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.fontSize = (14 + Math.random() * 12) + "px";
+      p.style.animationDuration = (7 + Math.random() * 7) + "s";
+      p.style.animationDelay = (Math.random() * 8) + "s";
+      petalsEl.appendChild(p);
+    }
+
+    function goStage(id) {
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function checkPass() {
+      const val = document.getElementById("passInput").value.trim();
+      const msg = document.getElementById("passMsg");
+      if (val === SECRET_PASS) { msg.textContent = ""; goStage("stage-love"); }
+      else { msg.textContent = "Wrong password! Try 2027 💕"; }
+    }
+
+    let noClicks = 0;
+    function sayNo() {
+      noClicks++;
+      const noBtn = document.getElementById("noBtn");
+      noBtn.style.transform = `translate(${(noClicks % 2 === 0 ? -1 : 1) * 28}px, ${(noClicks % 3 - 1) * 14}px)`;
+      document.getElementById("loveMsg").textContent = "No hobe na! Yes is the only option 💗";
+    }
+
+    function sayYes() {
+      document.getElementById("loveMsg").textContent = "Yaahoooo! 💖";
+      document.getElementById("toWishBtn").style.display = "block";
+    }
+
+    const acrostic = [
+      "R👀", "Ri🙈", "Rid🌛", "Rida🌸", "Rida I🌷", "Rida I L🫂", "Rida I Lo🤍",
+      "Rida I Lov🥹", "Rida I Love🦋", "Rida I Love Y🕊️", "Rida I Love Yo💞",
+      "Rida I Love You🫀", "Rida I Love You S🤭", "Rida I Love You So😫",
+      "Rida I Love You So m😚", "Rida I Love You So mu🫠", "Rida I Love You So muc🙈",
+      "Rida I Love You So much💋"
+    ];
+
+    const acroWrap = document.getElementById("acrosticWrap");
+    acrostic.forEach((line, idx) => {
+      const d = document.createElement("div");
+      d.className = "acro-line"; d.id = "ac-" + idx; d.textContent = line;
+      acroWrap.appendChild(d);
+    });
+
+    function openLoveNote() {
+      goStage("stage-note");
+      document.querySelectorAll(".acro-line").forEach(el => el.classList.remove("show"));
+      acrostic.forEach((_, idx) => setTimeout(() => document.getElementById("ac-" + idx)?.classList.add("show"), idx * 140));
+    }
+
+    function openGift() {
+      goStage("stage-gift");
+      const lines = document.querySelectorAll(".petal-drop-line");
+      lines.forEach(l => l.classList.remove("drop"));
+      lines.forEach((l, idx) => setTimeout(() => l.classList.add("drop"), idx * 320));
+    }
+  </script>
+</body>
+</html>
